@@ -1,9 +1,14 @@
 import { useState } from 'react';
 import { Check, Copy, Terminal } from 'lucide-react';
-import type { SqlBlockItem } from '../data/presentationData';
+
+interface SqlCodeBlock {
+  title: string;
+  pageRef?: string;
+  code: string;
+}
 
 interface SqlCodeViewerProps {
-  block: SqlBlockItem;
+  block: SqlCodeBlock;
 }
 
 const SQL_KEYWORDS = new Set([
@@ -21,6 +26,12 @@ const SQL_KEYWORDS = new Set([
   'FOREIGN',
   'REFERENCES',
   'UNIQUE',
+  'INSERT',
+  'INTO',
+  'VALUES',
+  'SELECT',
+  'FROM',
+  'WHERE',
 ]);
 
 function highlightSqlLine(line: string) {
@@ -66,7 +77,6 @@ export default function SqlCodeViewer({ block }: SqlCodeViewerProps) {
       dir="ltr"
       className="overflow-hidden rounded-2xl border border-cyan-500/25 bg-[#04070f] shadow-2xl"
     >
-      {/* Terminal Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-slate-900/90 px-4 py-3">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5">
@@ -78,12 +88,14 @@ export default function SqlCodeViewer({ block }: SqlCodeViewerProps) {
             <Terminal className="h-3.5 w-3.5 text-cyan-400" />
             <span>{block.title}</span>
           </div>
-          <span
-            dir="rtl"
-            className="rounded-md border border-slate-700 bg-slate-950 px-2 py-0.5 text-[11px] text-emerald-300"
-          >
-            {block.pageRef}
-          </span>
+          {block.pageRef && (
+            <span
+              dir="rtl"
+              className="rounded-md border border-slate-700 bg-slate-950 px-2 py-0.5 text-[11px] text-emerald-300"
+            >
+              {block.pageRef}
+            </span>
+          )}
         </div>
 
         <button
@@ -105,13 +117,9 @@ export default function SqlCodeViewer({ block }: SqlCodeViewerProps) {
         </button>
       </div>
 
-      {/* Code Lines */}
       <div className="overflow-x-auto p-4 font-mono text-xs leading-6 sm:text-sm">
         {lines.map((line, idx) => (
-          <div
-            key={idx}
-            className="flex gap-4 rounded px-2 hover:bg-slate-900/60"
-          >
+          <div key={idx} className="flex gap-4 rounded px-2 hover:bg-slate-900/60">
             <span className="w-7 shrink-0 select-none text-right text-slate-600">
               {idx + 1}
             </span>

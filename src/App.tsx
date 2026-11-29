@@ -1,31 +1,38 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ShieldCheck } from 'lucide-react';
+import { Maximize2, Minimize2, ShieldCheck } from 'lucide-react';
+import BottomSlides from './components/BottomSlides';
 import CisLogoBadge from './components/CisLogoBadge';
-import ContentSections from './components/ContentSections';
 import CreditsFooter from './components/CreditsFooter';
 import FlashIntro from './components/FlashIntro';
-import HeroSection from './components/HeroSection';
 import InteractiveERD from './components/InteractiveERD';
 import SlideNavigator, { type SectionNavItem } from './components/SlideNavigator';
+import TopSlides from './components/TopSlides';
+import { COVER_DATA } from './data/presentationData';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const NAV_SECTIONS: SectionNavItem[] = [
-  { id: 'cover', badge: '01', label: 'الغلاف الأكاديمي' },
-  { id: 'toc', badge: '02', label: 'المحتوى' },
-  { id: 'chapter-1', badge: '03', label: 'الفصل الأول: المقدمه' },
-  { id: 'chapter-2', badge: '04', label: 'الفصل التانى: التحليل' },
-  { id: 'interactive-erd', badge: '05', label: 'الفصل الثالث: ERD' },
-  { id: 'chapter-4', badge: '06', label: 'الفصل الرابع: SQL' },
-  { id: 'chapter-5', badge: '07', label: 'الفصل الخامس: الحمايه' },
-  { id: 'credits', badge: '08', label: 'فريق العمل' },
+  { id: 'slide-01', badge: '01', label: 'نظام تشفير بيانات المطعم' },
+  { id: 'slide-02', badge: '02', label: 'رحلة البيانات' },
+  { id: 'slide-03', badge: '03', label: 'ERD العلاقات' },
+  { id: 'slide-04', badge: '04', label: 'Database Schema' },
+  { id: 'slide-05', badge: '05', label: 'البيانات قبل التشفير' },
+  { id: 'slide-06', badge: '06', label: 'الحقول المشفرة' },
+  { id: 'slide-07', badge: '07', label: 'خوارزمية Caesar' },
+  { id: 'slide-08', badge: '08', label: 'تجربة مباشرة' },
+  { id: 'slide-09', badge: '09', label: 'إدخال عميل حي' },
+  { id: 'slide-10', badge: '10', label: 'قاعدة البيانات المشفرة' },
+  { id: 'slide-11', badge: '11', label: 'فك التشفير HTML' },
+  { id: 'slide-12', badge: '12', label: 'النتائج والمخاطر' },
+  { id: 'credits', badge: '13', label: 'فريق العمل' },
 ];
 
 export default function App() {
   const [hasEntered, setHasEntered] = useState(false);
-  const [activeId, setActiveId] = useState<string>('cover');
+  const [activeId, setActiveId] = useState<string>('slide-01');
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const gridBgRef = useRef<HTMLDivElement>(null);
 
@@ -46,7 +53,27 @@ export default function App() {
     [activeId, jumpToSection]
   );
 
-  // Keyboard ArrowUp / ArrowDown slide navigation once inside presentation
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        setIsFullscreen(false);
+      } else {
+        await document.documentElement.requestFullscreen?.();
+        setIsFullscreen(true);
+      }
+    } catch {
+      // Fullscreen may be blocked by environment policy
+    }
+  };
+
+  useEffect(() => {
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  // Keyboard ArrowUp / ArrowDown slide navigation
   useEffect(() => {
     if (!hasEntered) return;
 
@@ -154,6 +181,12 @@ export default function App() {
     return () => observer.disconnect();
   }, [hasEntered]);
 
+  const activeIdx = Math.max(
+    0,
+    NAV_SECTIONS.findIndex((s) => s.id === activeId)
+  );
+  const progressPct = ((activeIdx + 1) / NAV_SECTIONS.length) * 100;
+
   return (
     <div className="relative min-h-screen bg-[#050811] text-slate-100">
       {!hasEntered && <FlashIntro onEnter={() => setHasEntered(true)} />}
@@ -164,26 +197,42 @@ export default function App() {
         className="cyber-grid-bg cyber-radial-glow pointer-events-none fixed inset-0 -z-0 h-[120vh]"
       />
 
-      {/* Sticky Minimalist Header */}
+      {/* Sticky Header + Progress Bar */}
       <header className="sticky top-0 z-30 border-b border-cyan-500/20 bg-[#050811]/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
           <div className="flex items-center gap-3">
             <CisLogoBadge size="sm" />
             <div className="hidden sm:block">
-              <p className="text-xs font-bold text-cyan-300">
-                SQL Database Encryption for a Restaurant ERD
+              <p className="font-mono text-xs font-bold text-cyan-300">
+                {COVER_DATA.labBrand}
               </p>
               <p dir="rtl" className="text-[11px] text-slate-400">
-                التشفير وأمن المعلومات — عرض تفاعلي ثلاثي الأبعاد
+                {COVER_DATA.labSubtitle}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="hidden items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300 md:inline-flex">
+          <div className="flex items-center gap-2.5">
+            <span className="hidden items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-300 md:inline-flex">
               <ShieldCheck className="h-3.5 w-3.5" />
-              <span>↑ / ↓ Slide Nav</span>
+              <span>
+                {activeIdx + 1} / {NAV_SECTIONS.length}
+              </span>
             </span>
+
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-200 transition hover:border-cyan-400"
+            >
+              {isFullscreen ? (
+                <Minimize2 className="h-3.5 w-3.5 text-cyan-300" />
+              ) : (
+                <Maximize2 className="h-3.5 w-3.5 text-cyan-300" />
+              )}
+              <span dir="rtl">ملء الشاشة</span>
+            </button>
+
             <button
               type="button"
               onClick={() => setHasEntered(false)}
@@ -192,6 +241,14 @@ export default function App() {
               Cover Intro
             </button>
           </div>
+        </div>
+
+        {/* Live Slide Progress Bar */}
+        <div className="h-1 w-full bg-slate-900">
+          <div
+            className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300"
+            style={{ width: `${progressPct}%` }}
+          />
         </div>
       </header>
 
@@ -211,9 +268,9 @@ export default function App() {
         className="perspective-stage relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14 xl:pl-24"
       >
         <div className="preserve-3d space-y-16">
-          <HeroSection onJumpSection={jumpToSection} />
+          <TopSlides />
           <InteractiveERD />
-          <ContentSections />
+          <BottomSlides />
           <CreditsFooter />
         </div>
       </main>

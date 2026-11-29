@@ -194,10 +194,10 @@ export default function FlashIntro({ onEnter }: FlashIntroProps) {
         {/* Bilingual Greeting Banner */}
         <div className="mt-6 rounded-2xl border border-cyan-400/25 bg-slate-900/70 p-5 text-center">
           <p dir="ltr" className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-400">
-            {COVER_DATA.greetingEnglish}
+            {COVER_DATA.labBrand}
           </p>
-          <p dir="rtl" className="mt-2 text-xl font-bold text-white sm:text-2xl">
-            {COVER_DATA.greetingArabic}
+          <p dir="rtl" className="mt-2 text-lg font-bold text-slate-200 sm:text-xl">
+            {COVER_DATA.labSubtitle}
           </p>
           <div dir="rtl" className="mt-4 space-y-1">
             <p className="text-sm font-medium text-slate-400">{COVER_DATA.projectLabel}</p>
