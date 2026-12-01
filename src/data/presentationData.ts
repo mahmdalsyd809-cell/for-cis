@@ -570,7 +570,7 @@ export const SLIDE_10 = {
 
 export const SLIDE_11 = {
   tag: '11 / الشخص السادس',
-  title: 'فك التشفير داخل صفحة HTML',
+  title: 'فك التشفير داخل صفحة',
   selectSql: `SELECT Customer_ID, Name, Phone, Address
 FROM Customer WHERE Customer_ID = 101;`,
   note: 'الاستعلام يجلب النص المشفر؛ ثم تقوم JavaScript بعملية فك التشفير. المفتاح الخاطئ ينتج نصًا مختلفًا ولا يمكن لقيصر اكتشاف الخطأ تلقائيًا.',
