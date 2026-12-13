@@ -53,13 +53,12 @@ export const COVER_DATA: CoverMetadata = {
   students: [
     { number: 1, name: 'محمود حارس رفاعى على', code: 'C2301693' },
     { number: 2, name: 'محمد احمد السيد حامد', code: 'C2301606' },
-    { number: 3, name: 'فاطمه حسين حسنين حسين البقلى', code: 'C2301250' },
-    { number: 4, name: 'نانسى سامح سعيد محمد', code: 'C2300161' },
-    { number: 5, name: 'ماريان جورج فرج الله', code: 'C2300066' },
-    { number: 6, name: 'منه الله احمد محمد محمد إبراهيم', code: 'C2300507' },
+    { number: 3, name: 'نانسى سامح سعيد محمد', code: 'C2300161' },
+    { number: 4, name: 'ماريان جورج فرج الله', code: 'C2300066' },
+    { number: 5, name: 'منه الله احمد محمد محمد إبراهيم', code: 'C2300507' },
   ],
   supervisorHeading: 'تحت اشراف/',
-  supervisorName: 'دكتور / عبد العزيز محمد',
+  supervisorName: 'دكتور /ضاحي جابر',
   greetingBanner: 'مرحبا بكم بي بحثنا',
 };
 
