@@ -14,19 +14,12 @@ import { COVER_DATA } from './data/presentationData';
 gsap.registerPlugin(ScrollTrigger);
 
 const NAV_SECTIONS: SectionNavItem[] = [
-  { id: 'slide-01', badge: '01', label: 'نظام تشفير بيانات المطعم' },
-  { id: 'slide-02', badge: '02', label: 'رحلة البيانات' },
-  { id: 'slide-03', badge: '03', label: 'ERD العلاقات' },
-  { id: 'slide-04', badge: '04', label: 'Database Schema' },
-  { id: 'slide-05', badge: '05', label: 'البيانات قبل التشفير' },
-  { id: 'slide-06', badge: '06', label: 'الحقول المشفرة' },
-  { id: 'slide-07', badge: '07', label: 'خوارزمية Caesar' },
-  { id: 'slide-08', badge: '08', label: 'تجربة مباشرة' },
-  { id: 'slide-09', badge: '09', label: 'إدخال عميل حي' },
-  { id: 'slide-10', badge: '10', label: 'قاعدة البيانات المشفرة' },
-  { id: 'slide-11', badge: '11', label: 'فك التشفير HTML' },
-  { id: 'slide-12', badge: '12', label: 'النتائج والمخاطر' },
-  { id: 'credits', badge: '13', label: 'فريق العمل' },
+  { id: 'slide-01', badge: '01', label: 'نظام قاعدة بيانات المطعم' },
+  { id: 'slide-erd', badge: '02', label: 'ERD العلاقات' },
+  { id: 'slide-schema', badge: '03', label: 'Database Schema' },
+  { id: 'slide-sample', badge: '04', label: 'نموذج البيانات و SQL' },
+  { id: 'slide-closing', badge: '05', label: 'الخاتمة' },
+  { id: 'credits', badge: '06', label: 'فريق العمل' },
 ];
 
 export default function App() {

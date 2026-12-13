@@ -74,7 +74,7 @@ export default function CreditsFooter() {
           <ShieldCheck className="h-4 w-4" />
           Offline-Ready Enterprise Cybersecurity Presentation
         </span>
-        <span>SQL Database Encryption for a Restaurant ERD</span>
+        <span>Restaurant Database &amp; ERD Architecture</span>
       </div>
     </footer>
   );

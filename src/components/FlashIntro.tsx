@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ArrowRight, Lock, ShieldCheck, Terminal, Users } from 'lucide-react';
+import { ArrowRight, Database, ShieldCheck, Terminal, Users } from 'lucide-react';
 import { COVER_DATA } from '../data/presentationData';
 import CisLogoBadge from './CisLogoBadge';
 
@@ -186,7 +186,7 @@ export default function FlashIntro({ onEnter }: FlashIntroProps) {
             </p>
             <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
               <ShieldCheck className="h-3.5 w-3.5 animate-pulse" />
-              <span dir="ltr">SQL Database Encryption for a Restaurant ERD</span>
+              <span dir="ltr">Restaurant Database &amp; ERD Architecture</span>
             </div>
           </div>
         </div>
@@ -216,7 +216,7 @@ export default function FlashIntro({ onEnter }: FlashIntroProps) {
           >
             <div>
               <div className="flex items-center gap-2 text-emerald-400">
-                <Lock className="h-4 w-4 animate-pulse" />
+                <Database className="h-4 w-4" />
                 <span className="text-sm font-bold">{COVER_DATA.supervisorHeading}</span>
               </div>
               <p className="mt-3 text-xl font-extrabold text-white">
@@ -225,7 +225,7 @@ export default function FlashIntro({ onEnter }: FlashIntroProps) {
             </div>
             <div className="mt-5 flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-2 text-xs text-slate-400">
               <Terminal className="h-4 w-4 text-cyan-400" />
-              <span dir="ltr">AES-Free Educational Demo: Caesar Shift (+3)</span>
+              <span dir="ltr">7-Table Relational Restaurant ERD</span>
             </div>
           </div>
 

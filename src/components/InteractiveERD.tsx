@@ -1,14 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import gsap from 'gsap';
-import {
-  AlertTriangle,
-  Database,
-  Link2,
-  Lock,
-  ShieldCheck,
-  Table2,
-  Unlock,
-} from 'lucide-react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Database, Link2, Table2 } from 'lucide-react';
 import { SLIDE_03_04, type ErdEdge, type ErdEntity } from '../data/presentationData';
 
 interface EdgeGeometry {
@@ -21,16 +12,12 @@ interface EdgeGeometry {
   midY: number;
 }
 
-const CIPHER_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-
 /**
- * Slides 03 & 04: Interactive Restaurant ERD (with SVG relationship highlighting
- * & GSAP Caesar scramble toggle) + 7-table Database Schema cards.
+ * Interactive Restaurant ERD (with SVG relationship highlighting)
+ * + 7-table Database Schema cards.
  */
 export default function InteractiveERD() {
-  const [isEncrypted, setIsEncrypted] = useState(false);
   const [activeEntityId, setActiveEntityId] = useState<string | null>('Customer');
-  const [scrambledValues, setScrambledValues] = useState<Record<string, string>>({});
   const [edgeGeometries, setEdgeGeometries] = useState<EdgeGeometry[]>([]);
 
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -133,47 +120,6 @@ export default function InteractiveERD() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    const encryptedColumns: { key: string; target: string }[] = [];
-    for (const entity of entities) {
-      for (const col of entity.columns) {
-        if (col.encrypted) {
-          encryptedColumns.push({
-            key: `${entity.id}.${col.name}`,
-            target: isEncrypted ? col.cipherSample : col.plainSample,
-          });
-        }
-      }
-    }
-
-    const state = { progress: 0 };
-    const tween = gsap.to(state, {
-      progress: 1,
-      duration: 0.7,
-      ease: 'power2.out',
-      onUpdate: () => {
-        const next: Record<string, string> = {};
-        for (const item of encryptedColumns) {
-          const revealedCount = Math.floor(state.progress * item.target.length);
-          let out = '';
-          for (let i = 0; i < item.target.length; i++) {
-            if (i < revealedCount || state.progress >= 0.99) {
-              out += item.target[i];
-            } else {
-              out += CIPHER_CHARS[Math.floor(Math.random() * CIPHER_CHARS.length)];
-            }
-          }
-          next[item.key] = out;
-        }
-        setScrambledValues(next);
-      },
-    });
-
-    return () => {
-      tween.kill();
-    };
-  }, [isEncrypted, entities]);
-
   const getColumnByGrid = (colIndex: number): ErdEntity[] =>
     entities
       .filter((entity) => entity.layout.col === colIndex)
@@ -213,70 +159,36 @@ export default function InteractiveERD() {
         </div>
 
         <div className="space-y-1.5">
-          {entity.columns.map((col) => {
-            const cellKey = `${entity.id}.${col.name}`;
-            const displayedSample = col.encrypted
-              ? (scrambledValues[cellKey] ?? (isEncrypted ? col.cipherSample : col.plainSample))
-              : col.plainSample;
-
-            return (
-              <div
-                key={col.name}
-                className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-xs transition ${
-                  col.encrypted
-                    ? isEncrypted
-                      ? 'border-emerald-500/40 bg-emerald-950/35'
-                      : 'border-amber-500/40 bg-amber-950/25'
-                    : 'border-slate-800/80 bg-slate-950/60'
-                }`}
-              >
-                <div className="flex min-w-0 items-center gap-1.5">
-                  {col.keyBadge && (
-                    <span
-                      className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
-                        col.keyBadge.includes('PK')
-                          ? 'bg-cyan-500/20 text-cyan-300'
-                          : 'bg-purple-500/20 text-purple-300'
-                      }`}
-                    >
-                      {col.keyBadge}
-                    </span>
-                  )}
-                  <span className="truncate font-mono font-semibold text-slate-100">
-                    {col.name}
-                  </span>
-                </div>
-
-                <div className="flex shrink-0 items-center gap-2">
+          {entity.columns.map((col) => (
+            <div
+              key={col.name}
+              className="flex items-center justify-between gap-2 rounded-lg border border-slate-800/80 bg-slate-950/60 px-2.5 py-1.5 text-xs"
+            >
+              <div className="flex min-w-0 items-center gap-1.5">
+                {col.keyBadge && (
                   <span
-                    className={`font-mono text-[11px] font-bold ${
-                      col.encrypted
-                        ? isEncrypted
-                          ? 'text-emerald-300'
-                          : 'text-amber-300'
-                        : 'text-slate-400'
+                    className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                      col.keyBadge.includes('PK')
+                        ? 'bg-cyan-500/20 text-cyan-300'
+                        : 'bg-purple-500/20 text-purple-300'
                     }`}
                   >
-                    {displayedSample}
+                    {col.keyBadge}
                   </span>
-
-                  {col.encrypted ? (
-                    isEncrypted ? (
-                      <span className="inline-flex items-center rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-emerald-300">
-                        <Lock className="h-3 w-3" />
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center rounded-full bg-amber-500/20 px-1.5 py-0.5 text-amber-300">
-                        <Unlock className="h-3 w-3" />
-                      </span>
-                    )
-                  ) : (
-                    <span className="font-mono text-[10px] text-slate-500">{col.type}</span>
-                  )}
-                </div>
+                )}
+                <span className="truncate font-mono font-semibold text-slate-100">
+                  {col.name}
+                </span>
               </div>
-            );
-          })}
+
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="font-mono text-[11px] font-bold text-cyan-300">
+                  {col.sample}
+                </span>
+                <span className="font-mono text-[10px] text-slate-500">{col.type}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     );
@@ -284,9 +196,9 @@ export default function InteractiveERD() {
 
   return (
     <div className="space-y-16">
-      {/* ==================== SLIDE 03: INTERACTIVE ERD ==================== */}
+      {/* ==================== SLIDE 02: INTERACTIVE ERD ==================== */}
       <section
-        id="slide-03"
+        id="slide-erd"
         data-scene="3d-card"
         className="glass-panel rounded-3xl p-6 sm:p-10"
       >
@@ -304,37 +216,9 @@ export default function InteractiveERD() {
             </h2>
           </div>
 
-          {/* Encryption Mode Toggle */}
-          <div
-            dir="ltr"
-            className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-700 bg-slate-950/90 p-2"
-          >
-            <button
-              type="button"
-              onClick={() => setIsEncrypted(false)}
-              className={`flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${
-                !isEncrypted
-                  ? 'border border-amber-400/50 bg-amber-500/20 text-amber-300'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <AlertTriangle className="h-4 w-4" />
-              <span>Plaintext / Unsecured</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsEncrypted(true)}
-              className={`flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${
-                isEncrypted
-                  ? 'border border-emerald-400/50 bg-emerald-500/20 text-emerald-300'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <ShieldCheck className="h-4 w-4" />
-              <span>Encrypted / Secured (Key = 3)</span>
-            </button>
-          </div>
+          <p className="text-xs text-slate-400 sm:text-sm">
+            اضغط أو مرّر المؤشر على أي جدول لعرض العلاقات والمفاتيح المرتبطة به
+          </p>
         </div>
 
         {/* Interactive 3-Column ERD Canvas */}
@@ -431,9 +315,9 @@ export default function InteractiveERD() {
         </div>
       </section>
 
-      {/* ==================== SLIDE 04: DATABASE SCHEMA ==================== */}
+      {/* ==================== SLIDE 03: DATABASE SCHEMA ==================== */}
       <section
-        id="slide-04"
+        id="slide-schema"
         data-scene="3d-card"
         dir="rtl"
         className="glass-panel rounded-3xl p-6 sm:p-10"
