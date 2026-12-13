@@ -46,9 +46,9 @@ export const COVER_DATA: CoverMetadata = {
   institute: 'المعهد العالى للحاسب ونظم المعلومات',
   department: 'قسم نظم ومعلومات الاعمال',
   projectLabel: '(أسم المشروع )',
-  projectTitle: '(التشفير وأمن المعلومات)',
+  projectTitle: 'نظام مطعم الامل',
   labBrand: 'RESTAURANT / DATABASE LAB',
-  labSubtitle: 'إدارة مخاطر وأمن تكنولوجيا المعلومات',
+  labSubtitle: 'انظمه معلومات مؤسسات',
   studentsHeading: 'اعداد الطلاب /',
   students: [
     { number: 1, name: 'محمود حارس رفاعى على', code: 'C2301693' },
